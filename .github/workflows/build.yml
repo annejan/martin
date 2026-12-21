@@ -41,7 +41,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@5b842231ba77f5c045dba54ac5560fed2db780e2 # nightly
         with:
           components: clippy
-      - uses: Swatinem/rust-cache@f0d9c3887740aee45f6153b24b3a6b815192ec16 # v2
+      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
       # Default features (clippy the normal build, not the bundle path). build.rs synthesizes the
       # default show's gitignored .ply on the fly, so a clean checkout builds with no extra step.
       # -D warnings so a new lint can't slip in — the few intentional ones are #[allow]ed.
@@ -68,7 +68,7 @@ jobs:
             libudev-dev libasound2-dev libwayland-dev libxkbcommon-dev \
             mesa-vulkan-drivers vulkan-tools python3-pil
       - uses: dtolnay/rust-toolchain@5b842231ba77f5c045dba54ac5560fed2db780e2 # nightly
-      - uses: Swatinem/rust-cache@f0d9c3887740aee45f6153b24b3a6b815192ec16 # v2
+      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
       - name: Build (release)
         run: cargo build --release
       - name: Smoke-render the intro on lavapipe (tiny res/count)
@@ -118,7 +118,7 @@ jobs:
       # rustsec/audit-check#48) but never tagged a release, so Dependabot can't deliver it and the
       # v2.0.0 tag trips the runner's "Node.js 20 is deprecated" warning. Only docs + the Node bump
       # sit between the tag and this SHA. Re-pin to the tag when upstream cuts v2.0.1/v2.1.0.
-      - uses: rustsec/audit-check@858dc40f52ca2b8570b7a997c1c4e35c6fc9a432 # post-v2.0.0 main (Node 24)
+      - uses: rustsec/audit-check@e60d118ced3b46aa382eec6fa3ec11d436c7e1b1 # post-v2.0.0 main (Node 24)
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -147,7 +147,7 @@ jobs:
         uses: dtolnay/rust-toolchain@5b842231ba77f5c045dba54ac5560fed2db780e2 # nightly
 
       - name: Cache cargo
-        uses: Swatinem/rust-cache@f0d9c3887740aee45f6153b24b3a6b815192ec16 # v2
+        uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
 
       - name: Build (release)
         run: cargo build --release
@@ -195,7 +195,7 @@ jobs:
         uses: dtolnay/rust-toolchain@5b842231ba77f5c045dba54ac5560fed2db780e2 # nightly
 
       - name: Cache cargo
-        uses: Swatinem/rust-cache@f0d9c3887740aee45f6153b24b3a6b815192ec16 # v2
+        uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
 
       # The show's procedural splats (galaxy/supershape/knot/helix/torus) aren't in the repo (.ply is
       # gitignored) and are NOT baked into the bundle — the engine regenerates them at startup
